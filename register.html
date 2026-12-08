@@ -89,7 +89,7 @@ button:disabled{opacity:.5;cursor:default}
 <div class="card">
  <h2>2. 報名同仁</h2>
  <table>
-  <thead><tr><th></th><th>姓名 *</th><th>職稱／職類 *</th><th>用餐 *</th><th>是否開車 *</th><th>備註（過敏、行動不便等）</th><th></th></tr></thead>
+  <thead><tr><th></th><th>姓名 *</th><th>職稱／職類 *</th><th>用餐 *</th><th>備註（過敏、行動不便等）</th><th></th></tr></thead>
   <tbody id="rows"></tbody>
  </table>
  <div class="bar">
@@ -97,10 +97,10 @@ button:disabled{opacity:.5;cursor:default}
   <button id="add5">＋ 一次加 5 位</button>
   <button id="pasteBtn">從 Excel 貼上名單</button>
   <span class="sp"></span>
-  <span class="tip">用餐、是否開車預設為「葷食」「否」，有不同再改。</span>
+  <span class="tip">用餐預設為「葷食」，有不同再改。</span>
  </div>
  <div class="paste" id="pasteBox">
-  <label>貼上多位同仁（每行一位，欄位用 Tab 或逗號分隔：姓名、職稱／職類、用餐、是否開車、備註；後面三欄可省略）</label>
+  <label>貼上多位同仁（每行一位，欄位用 Tab 或逗號分隔：姓名、職稱／職類、用餐、備註；後面兩欄可省略）</label>
   <textarea id="pasteTx" placeholder="王小明&#9;護理師&#9;葷食&#9;否&#10;林小美&#9;藥師&#9;素食&#9;是&#9;海鮮過敏"></textarea>
   <div class="bar"><button class="pri" id="pasteGo">加入名單</button><button id="pasteCancel">取消</button></div>
  </div>
@@ -120,7 +120,7 @@ button:disabled{opacity:.5;cursor:default}
 var CFG={
   form:"https://docs.google.com/forms/d/e/1FAIpQLSd835VJlJJmazH4p7SmYHHDf-jtk_5qLCJ75dY0-vM9Yy1njA/formResponse",
   deadline:"",
-  e:{batch:"entry.1362540516",unit:"entry.1101202943",boss:"entry.737617539",contact:"entry.1846401002",name:"entry.816493288",title:"entry.1466269780",meal:"entry.1243746596",car:"entry.605661529",note:"entry.98518608"}
+  e:{batch:"entry.1362540516",unit:"entry.1101202943",boss:"entry.737617539",contact:"entry.1846401002",name:"entry.816493288",title:"entry.1466269780",meal:"entry.1243746596",note:"entry.98518608"}
 };
 if(CFG.deadline)document.getElementById("ddl").textContent=CFG.deadline;
 var $=function(i){return document.getElementById(i)};
@@ -135,11 +135,9 @@ function rowHTML(d){
    '<td data-l="姓名 *"><input class="f-name" value="'+esc(d.name)+'" autocomplete="off"></td>'+
    '<td data-l="職稱／職類 *"><input class="f-title" value="'+esc(d.title)+'" placeholder="例：護理師" autocomplete="off"></td>'+
    '<td data-l="用餐 *"><select class="f-meal"><option>葷食</option><option>素食</option></select></td>'+
-   '<td data-l="是否開車 *"><select class="f-car"><option>否</option><option>是</option></select></td>'+
    '<td data-l="備註"><input class="f-note" value="'+esc(d.note)+'" autocomplete="off"></td>'+
    '<td class="x"><button class="ico" title="刪除這位" aria-label="刪除這位">✕</button><div class="st"></div></td>';
   if(d.meal)tr.querySelector(".f-meal").value=d.meal;
-  if(d.car)tr.querySelector(".f-car").value=d.car;
   tr.querySelector(".ico").onclick=function(){if(sending)return;tr.remove();renum();save()};
   tr.addEventListener("input",save);tr.addEventListener("change",save);
   $("rows").appendChild(tr);return tr;
@@ -149,9 +147,9 @@ function renum(){var rs=$("rows").children;for(var i=0;i<rs.length;i++)rs[i].que
 function count(){$("cnt").textContent=collect().filter(function(r){return r.name}).length}
 function addRows(n){for(var i=0;i<n;i++)rowHTML();renum();save();var last=$("rows").lastElementChild;if(last)last.querySelector(".f-name").focus()}
 function val(tr,c){return tr.querySelector(c).value.trim()}
-function collect(){return Array.prototype.map.call($("rows").children,function(tr){return {tr:tr,name:val(tr,".f-name"),title:val(tr,".f-title"),meal:val(tr,".f-meal"),car:val(tr,".f-car"),note:val(tr,".f-note")}})}
+function collect(){return Array.prototype.map.call($("rows").children,function(tr){return {tr:tr,name:val(tr,".f-name"),title:val(tr,".f-title"),meal:val(tr,".f-meal"),note:val(tr,".f-note")}})}
 
-function save(){count();try{localStorage.setItem(LS,JSON.stringify({unit:$("unit").value,boss:$("boss").value,contact:$("contact").value,rows:collect().map(function(r){return{name:r.name,title:r.title,meal:r.meal,car:r.car,note:r.note}})}))}catch(e){}}
+function save(){count();try{localStorage.setItem(LS,JSON.stringify({unit:$("unit").value,boss:$("boss").value,contact:$("contact").value,rows:collect().map(function(r){return{name:r.name,title:r.title,meal:r.meal,note:r.note}})}))}catch(e){}}
 function load(){try{var d=JSON.parse(localStorage.getItem(LS)||"null");if(d){$("unit").value=d.unit||"";$("boss").value=d.boss||"";$("contact").value=d.contact||"";(d.rows||[]).forEach(rowHTML)}}catch(e){}
   if(!$("rows").children.length)for(var i=0;i<3;i++)rowHTML();renum()}
 ["unit","boss","contact"].forEach(function(i){$(i).addEventListener("input",save)});
@@ -168,8 +166,7 @@ $("pasteGo").onclick=function(){
     var p=l.split(/\t|,|，/).map(function(s){return s.trim()});
     if(!p[0])return;
     var meal=/素/.test(p[2]||"")?"素食":"葷食";
-    var car=/^(是|有|y|yes|開車)/i.test(p[3]||"")?"是":"否";
-    rowHTML({name:p[0],title:p[1]||"",meal:meal,car:car,note:p.slice(4).join(" ")});n++;
+    rowHTML({name:p[0],title:p[1]||"",meal:meal,note:p.slice(3).join(" ")});n++;
   });
   renum();save();$("pasteTx").value="";$("pasteBox").classList.remove("on");
 };
@@ -193,7 +190,7 @@ function validate(){
 function post(r){
   var fd=new URLSearchParams(),e=CFG.e;
   fd.append(e.batch,batch);fd.append(e.unit,$("unit").value.trim());fd.append(e.boss,$("boss").value.trim());fd.append(e.contact,$("contact").value.trim());
-  fd.append(e.name,r.name);fd.append(e.title,r.title);fd.append(e.meal,r.meal);fd.append(e.car,r.car);fd.append(e.note,r.note);
+  fd.append(e.name,r.name);fd.append(e.title,r.title);fd.append(e.meal,r.meal);fd.append(e.note,r.note);
   return fetch(CFG.form,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:fd.toString()});
 }
 
@@ -220,7 +217,7 @@ $("submit").onclick=async function(){
     return;
   }
   finished=true;try{localStorage.removeItem(LS)}catch(e){}
-  var list=rows.map(function(r,i){return (i+1)+". "+esc(r.name)+"（"+esc(r.title)+"，"+r.meal+"，開車："+r.car+(r.note?"，"+esc(r.note):"")+"）"}).join("<br>");
+  var list=rows.map(function(r,i){return (i+1)+". "+esc(r.name)+"（"+esc(r.title)+"，"+r.meal+""+(r.note?"，"+esc(r.note):"")+"）"}).join("<br>");
   $("formArea").classList.add("hidden");$("sticky").classList.add("hidden");
   var d=$("doneArea");d.classList.remove("hidden");
   d.innerHTML='<div class="done-box"><div class="big">✅</div><h2 style="color:var(--ok)">報名完成，共 '+rows.length+' 位</h2>'+
