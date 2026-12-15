@@ -63,7 +63,7 @@ body.iceing .sub,body.iceing main>div:first-child{display:none!important}
 <div class="hintbox hidden" id="filebox" style="background:#f4efe6"><b>病歷摘要</b>（第 23 天）<br>・82 歲女性。高血壓、糖尿病、慢性腎臟病，新發現心房顫動。<br>・中風第 23 天，右半邊身體無力（偏癱），說話慢、有點不清楚。<br>・短期記憶變差，安全意識差。跌倒風險高，第 18 天在病房跌倒過。<br>・住院第二個星期，曾因吸入性肺炎禁食治療幾天。<br>・近三天進食量減少。<br>・管路：鼻胃管、導尿管都已拔除。可以自己呼吸。<br><br><b>出院藥單</b><br>・抗凝血藥 apixaban 2.5 毫克，每日兩次。<br>・降血脂藥 atorvastatin 20 毫克，睡前。<br>・降血壓藥 amlodipine 5 毫克，每日一次。<br>・止痛藥乙醯胺酚（普拿疼類），需要時吃。<br><br><b>飲食醫囑</b>：細碎軟質飲食，液體需加稠。<br><br><b>日期</b>：今天是 1/10（週日）。預計除夕前一天（2/4）出院，2/5 除夕，2/6 大年初一。<br><b>答錯</b>：可以再送，但要先等 30 秒，大家重新討論一下。</div></div><div class="pr"><button class="hint" id="goback">← 回去看任務說明</button>
 <input id="code" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="輸入密碼">
 <button id="send">送出</button><button class="hint" id="hintbtn">用 1 枚提示幣看提示（成績加 1 分鐘）</button><button class="hint hidden" id="revbtn" style="display:none"></button><div class="say hidden" id="revbox"></div><div class="hintbox hidden" id="hintbox"></div><div class="coins" id="coins"></div><div class="diary" id="diary"></div><div class="msg" id="msg"></div><div id="sync" style="font-size:13px;color:#6b5a47;margin-top:6px"></div></div></div></div>
-<div class="card hidden" id="done"><div class="big">全部通關！</div>
+<div class="card hidden" id="done"><div class="big">全部通關！</div><p style="font-weight:700">最後 10 分鐘，可以去幫忙還沒破關的組：給提示、陪討論，手機和卡片讓原組自己操作。</p>
 <p style="text-align:center;font-size:18px">成績已自動送出。等主持人揭曉前三名，前三名會上台領獎。</p>
 <div class="say" id="finalsay"></div><div id="badge" style="text-align:center;font-size:20px;font-weight:900;margin:8px 0"></div><table class="times" id="times"></table><div id="sync2" style="font-size:13px;color:#6b5a47;text-align:center"></div></div>
 <button class="ghost" id="reset">重新開始（試玩用，會清掉這一組的紀錄）</button>
@@ -217,7 +217,7 @@ function memFlip(j,b){if(MEM.busy||!b.classList.contains("back"))return;b.classL
  else{MEM.busy=true;memStat();setTimeout(()=>{[x,y].forEach(v=>{v[1].classList.remove("up");v[1].classList.add("back")});MEM.busy=false},1100)}}
 $("mclose").onclick=e=>{e.stopPropagation();$("mem").classList.add("hidden")};
 $("mem").addEventListener("click",e=>e.stopPropagation());
-</script><div id="gateov" class="hidden"><div class="glow"></div><div class="gtxt"><div class="g1">🎉 破關成功！</div><div class="g2">阿嬤回家過年囉！</div><div class="g3">（點一下繼續）</div></div><div class="door dl"><span>福</span></div><div class="door dr"><span>春</span></div></div><canvas id="fx"></canvas>
+</script><div id="gateov" class="hidden"><div class="glow"></div><div class="gtxt"><div class="g1">🎉 破關成功！</div><div class="g2">阿嬤回家過年囉！<br><small>最後 10 分鐘，可以去幫忙還沒破關的組</small></div><div class="g3">（點一下繼續）</div></div><div class="door dl"><span>福</span></div><div class="door dr"><span>春</span></div></div><canvas id="fx"></canvas>
 <style>#fx{position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none;z-index:200}
 #win .box{animation:winpop .55s cubic-bezier(.2,1.6,.4,1)}@keyframes winpop{0%{transform:scale(.3) rotate(-8deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
 #win .box>div:first-child{animation:winbounce 1s ease-in-out infinite}@keyframes winbounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.15)}}
